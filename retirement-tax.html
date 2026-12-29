@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="퇴직금과 근속연수를 입력해 퇴직소득세, 지방소득세, 예상 실수령액을 계산하세요.">
+<title>퇴직소득세 계산기 | 이득연구소</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#172b23;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;font-size:15px}main{max-width:640px;margin:auto;padding:0 16px 36px}header{background:#123d30;color:white;margin:0 -16px 18px;padding:25px 22px 27px;border-bottom:4px solid #cba54b}header p{margin:0 0 8px;font-size:13px;color:#dae7dc;letter-spacing:.03em;font-weight:700}h1{font-size:28px;line-height:1.25;margin:0 0 10px;letter-spacing:-.04em}header .sub{color:#eff6f1;font-size:14px;font-weight:400;margin:0}section{background:white;border:1px solid #e0e6df;border-radius:16px;padding:20px;margin-bottom:14px}h2{font-size:19px;margin:0 0 16px;letter-spacing:-.03em}label{display:block;font-weight:750;margin:17px 0 6px}.field{display:flex;align-items:center;border:1px solid #aebdb3;border-radius:10px;padding:0 13px;background:#fff}.field:focus-within{outline:2px solid #1d694b;outline-offset:1px}input{width:100%;min-width:0;border:0;background:transparent;padding:12px 0;font:inherit;font-size:19px;font-weight:700;color:#172b23;outline:none}.unit{white-space:nowrap;color:#536057;margin-left:10px}.note{color:#53635a;line-height:1.55;font-size:13px;margin:6px 0 0}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}button{font:inherit;cursor:pointer}.chip{flex:1;min-width:64px;white-space:nowrap;padding:8px 6px;border:1px solid #cbd9cf;border-radius:8px;background:#f2f7f3;color:#214933;font-weight:650;font-size:13px}.chip:active{background:#dcebe2}.calc{background:#176044;border:0;color:#fff;width:100%;border-radius:10px;font-size:18px;font-weight:800;padding:14px;margin-top:22px}.calc:active{background:#104a35}#error{color:#9c2424;font-weight:650;font-size:13px;margin:8px 0 0}.hero{background:#123d30;border-radius:12px;padding:20px 16px;margin-bottom:16px;text-align:center;color:#fff}.hero p{margin:0;color:#dbeee2;font-size:14px}.hero strong{display:block;font-size:clamp(24px,6vw,36px);color:#ffe19a;letter-spacing:-.05em;margin:6px 0;font-variant-numeric:tabular-nums}.hero small{color:#e2efe7}.line{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0eb;padding:10px 0}.line span:first-child{color:#506057}.line b{white-space:nowrap;font-variant-numeric:tabular-nums}.total{font-size:17px;color:#174c35}.total span:first-child{color:#174c35;font-weight:750}details{margin-top:14px}summary{font-weight:700;color:#24523e;cursor:pointer}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}th{background:#e4eee6;color:#194633;font-weight:700}td,th{padding:10px 6px;border-bottom:1px solid #e5eae3;white-space:nowrap}th:first-child,td:first-child{text-align:left}tr.selected{background:#fdf6df;font-weight:750}.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.links a{display:block;text-align:center;padding:12px 4px;border:1px solid #d7e4d9;border-radius:9px;background:#f5f8f5;color:#21523a;text-decoration:none;font-weight:700;font-size:13px}a{color:#175e42}footer{font-size:12px;color:#536057;text-align:center;padding:5px 8px}footer a{display:inline-block;margin:5px 0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cba54b;outline-offset:3px}@media(max-width:350px){main{padding:0 10px 25px}header{margin-left:-10px;margin-right:-10px}section{padding:14px}td,th{font-size:12px;padding:8px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header><p>이득연구소 · 무료 생활 금융 계산기</p><h1>퇴직소득세 계산기</h1><p class="sub">퇴직금을 일시금으로 받을 때 예상 세금과 실수령액을 확인하세요.</p></header>
+<section>
+<h2>퇴직 조건 입력</h2>
+<form id="form" novalidate>
+<label for="gross">세전 퇴직금</label>
+<div class="field"><input id="gross" type="number" inputmode="decimal" min="0" step="any" value="10000" required><span class="unit">만원</span></div>
+<p class="note" id="grossHint">100,000,000원 (1억 원)</p>
+<div class="chips"><button class="chip" type="button" data-gross="3000">3천만원</button><button class="chip" type="button" data-gross="5000">5천만원</button><button class="chip" type="button" data-gross="10000">1억원</button><button class="chip" type="button" data-gross="20000">2억원</button></div>
+<label for="years">세법상 근속연수</label>
+<div class="field"><input id="years" type="number" inputmode="numeric" min="1" max="100" step="1" value="20" required><span class="unit">년</span></div>
+<p class="note">1년 미만의 남은 기간은 올림합니다. 예: 10년 1개월 → 11년.</p>
+<div class="chips"><button class="chip" type="button" data-years="5">5년</button><button class="chip" type="button" data-years="10">10년</button><button class="chip" type="button" data-years="20">20년</button><button class="chip" type="button" data-years="30">30년</button></div>
+<label for="exempt">비과세 퇴직소득 (해당 시)</label>
+<div class="field"><input id="exempt" type="number" inputmode="decimal" min="0" step="any" value="0"><span class="unit">만원</span></div>
+<p class="note">비과세 금액이 없다면 0으로 두세요.</p>
+<button class="calc" type="submit">예상 퇴직소득세 계산하기</button>
+<p id="error" role="alert" hidden></p>
+</form>
+</section>
+<section id="result" aria-live="polite">
+<h2>예상 계산 결과</h2>
+<div class="hero"><p>예상 세후 실수령액</p><strong id="net">98,768,000원</strong><small id="netrate">세전 퇴직금의 98.77%</small></div>
+<div class="line"><span>세전 퇴직금</span><b id="outGross"></b></div>
+<div class="line"><span>퇴직소득세</span><b id="incomeTax"></b></div>
+<div class="line"><span>지방소득세</span><b id="localTax"></b></div>
+<div class="line total"><span>총 예상 세금</span><b id="totalTax"></b></div>
+<details><summary>세금 계산 과정 보기</summary><div class="line"><span>과세대상 퇴직소득</span><b id="taxable"></b></div><div class="line"><span>근속연수공제</span><b id="service"></b></div><div class="line"><span>환산급여</span><b id="annual"></b></div><div class="line"><span>환산급여공제</span><b id="annualDed"></b></div><div class="line"><span>환산 과세표준</span><b id="base"></b></div><div class="line"><span>환산산출세액</span><b id="annualTax"></b></div></details>
+</section>
+<section id="compare">
+<h2>같은 퇴직금, 근속연수별 비교</h2>
+<p class="note" id="compareInfo"></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">근속연수</th><th scope="col">총 세금</th><th scope="col">실수령액</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">총 세금에는 지방소득세가 포함됩니다.</p>
+</section>
+<section><h2>계산 기준과 유의사항</h2><p class="note">2026년 12월 29일 확인한 현행 세법의 일반적인 퇴직소득 일시금 계산 기준입니다. 소득세법 제48조의 공제 및 국세청 기본세율을 적용하고 지방소득세는 퇴직소득세의 10%로 산정합니다.</p><p class="note">중간정산, 복수 퇴직급여 합산, 기납부세액, 임원 퇴직급여 한도, IRP 과세이연·연금 수령 등은 반영하지 않습니다. 원 단위 절사 및 실제 원천징수 조건에 따라 결과가 달라질 수 있습니다. 향후 퇴직일에 적용되는 세법이 변경될 수 있으므로 참고용으로만 이용하세요.</p><p class="note">공식 참고: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880&mi=6600" target="_blank" rel="noopener">국세청 퇴직소득세 계산 구조</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032203277" target="_blank" rel="noopener">소득세법 제48조</a></p></section>
+<section><h2>이득연구소 다른 계산기</h2><div class="links"><a href="./index.html">배당금 계산기</a><a href="./salary.html">월급 실수령액</a><a href="./inheritance.html">상속세 계산기</a><a href="./loan.html">대출이자 계산기</a></div></section>
+<footer>회원가입 없이 무료 이용 · 입력값은 서버에 전송하지 않습니다.<br><a href="https://m.blog.naver.com/juhyun2th">이득연구소 블로그</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function serviceDeduction(y){if(y<=5)return y*1e6;if(y<=10)return 5e6+(y-5)*2e6;if(y<=20)return 15e6+(y-10)*2.5e6;return 40e6+(y-20)*3e6;}
+function annualDeduction(a){if(a<=8e6)return a;if(a<=70e6)return 8e6+(a-8e6)*.6;if(a<=100e6)return 45.2e6+(a-70e6)*.55;if(a<=300e6)return 61.7e6+(a-100e6)*.45;return 151.7e6+(a-300e6)*.35;}
+const brackets=[[14e6,.06,0],[50e6,.15,1260000],[88e6,.24,5760000],[150e6,.35,15440000],[300e6,.38,19940000],[500e6,.40,25940000],[1e9,.42,35940000],[Infinity,.45,65940000]];
+function calculate(g,y,e=0){
+ const taxable=Math.max(0,g-e),service=serviceDeduction(y),annual=Math.max(0,taxable-service)*12/y,annualDed=annualDeduction(annual),base=Math.max(0,annual-annualDed);
+ const [limit,rate,ded]=brackets.find(b=>base<=b[0]);
+ const annualTax=Math.max(0,base*rate-ded),incomeTax=Math.floor(annualTax*y/12+1e-7),localTax=Math.floor(incomeTax/10),totalTax=incomeTax+localTax;
+ return {taxable,service,annual,annualDed,base,annualTax,incomeTax,localTax,totalTax,net:g-totalTax};
+}
+function hint(){const g=Number($('gross').value);$('grossHint').textContent=Number.isFinite(g)&&g>=0&&g<=1e8?fmt(g*10000):'퇴직금을 만원 단위로 입력하세요.';}
+function render(){
+ const rawG=$('gross').value,rawY=$('years').value,rawE=$('exempt').value;
+ const g=Number(rawG)*10000,y=Number(rawY),e=Number(rawE||0)*10000;
+ let err='';
+ if(rawG.trim()===''||!Number.isFinite(g)||g<=0||g>1e12)err='퇴직금은 0원 초과, 1조 원 이하로 입력하세요.';
+ else if(rawY.trim()===''||!Number.isInteger(y)||y<1||y>100)err='근속연수는 1~100 사이 정수로 입력하세요.';
+ else if(!Number.isFinite(e)||e<0||e>g)err='비과세 금액은 0원 이상, 퇴직금 이하로 입력하세요.';
+ else if(!Number.isSafeInteger(Math.round(g))||Math.abs(g-Math.round(g))>.0001||Math.abs(e-Math.round(e))>.0001)err='금액은 원 단위까지만 입력하세요.';
+ $('error').textContent=err;$('error').hidden=!err;$('result').hidden=!!err;$('compare').hidden=!!err;if(err)return false;
+ const r=calculate(Math.round(g),y,Math.round(e));
+ $('outGross').textContent=fmt(g);for(const k of Object.keys(r))$(k).textContent=fmt(r[k]);
+ $('netrate').textContent='세전 퇴직금의 '+(r.net/g*100).toFixed(2)+'%';
+ $('compareInfo').textContent='퇴직금 '+fmt(g)+(e?' · 비과세 '+fmt(e):'')+' 기준';
+ const years=[...new Set([5,10,15,20,25,30,y])].sort((a,b)=>a-b);
+ $('rows').replaceChildren(...years.map(n=>{const c=calculate(g,n,e),tr=document.createElement('tr');if(n===y)tr.className='selected';for(const v of [n+'년'+(n===y?' (선택)':''),fmt(c.totalTax),fmt(c.net)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));
+ return true;
+}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(render())$('result').scrollIntoView({behavior:'smooth',block:'start'});});
+$('gross').addEventListener('input',()=>{hint();render()});$('years').addEventListener('input',render);$('exempt').addEventListener('input',render);
+for(const button of document.querySelectorAll('[data-gross]'))button.addEventListener('click',()=>{$('gross').value=button.dataset.gross;if(Number($('exempt').value)>Number($('gross').value))$('exempt').value='0';hint();render();});
+for(const button of document.querySelectorAll('[data-years]'))button.addEventListener('click',()=>{$('years').value=button.dataset.years;render();});
+hint();render();
+</script>
+</body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="가전제품 소비전력, 사용 시간, 가정 전력 사용량으로 누진제와 세금을 반영한 월 전기요금과 추가 전기요금을 계산하세요.">
+<title>전기요금 계산기 | 이득연구소</title>
+<style>
+:root{color-scheme:light;--green:#174e3b;--deep:#103b2d;--pale:#eef5ef;--gold:#eac36c;--line:#dce5de;--muted:#52645a}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#172b23;font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;font-size:15px}main{max-width:650px;margin:auto;padding:0 16px 32px}header{background:var(--deep);color:#fff;margin:0 -16px 17px;padding:24px 22px 26px;border-bottom:4px solid var(--gold)}header .brand{font-size:13px;color:#cfe1d4;font-weight:750;margin:0 0 8px}h1{font-size:29px;letter-spacing:-.045em;line-height:1.25;margin:0 0 8px}header p{margin:0;color:#edf6ef;font-size:14px}section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;margin:0 0 14px}h2{font-size:19px;letter-spacing:-.04em;margin:0 0 12px}h3{font-size:15px;margin:18px 0 8px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#e1eae3;border-radius:12px;padding:5px;margin:0 0 18px}.tab{font:inherit;font-weight:750;color:#244e39;background:transparent;border:0;border-radius:9px;padding:12px 5px;cursor:pointer}.tab[aria-selected=true]{background:var(--green);color:white}.field{display:flex;align-items:center;border:1px solid #b1c2b6;border-radius:10px;padding:0 12px;background:#fff;min-width:0}.field:focus-within{outline:2px solid #297349;outline-offset:1px}.unit{white-space:nowrap;font-size:14px;color:#52645a;padding-left:8px}label{display:block;margin:15px 0 6px;font-weight:750;font-size:14px}input,select{width:100%;min-width:0;font:inherit;background:transparent;color:#172b23}input{font-size:20px;font-weight:700;border:0;padding:12px 0;outline:0}select{font-weight:650;border:1px solid #b1c2b6;border-radius:10px;padding:12px;background:#fff}select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c49c3a;outline-offset:2px}.note{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.6}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}button{font:inherit;cursor:pointer}.chip{flex:1;min-width:56px;background:var(--pale);border:1px solid #c9d8cb;color:#23533e;border-radius:8px;padding:8px 5px;font-size:13px;font-weight:700;white-space:nowrap}.chip:active{background:#d5e8d9}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair>div{min-width:0}.submit{display:block;width:100%;color:#fff;background:var(--green);border:0;border-radius:10px;font-size:17px;font-weight:800;padding:14px;margin-top:20px}.submit:active{background:#0f392b}#error{color:#9c2424;font-weight:650;font-size:13px;margin:8px 0 0}[hidden]{display:none!important}.hero{background:var(--deep);border-radius:12px;color:#fff;text-align:center;padding:18px 12px;margin:0 0 14px}.hero p{font-size:14px;color:#deece2;margin:0}.hero strong{display:block;color:#ffe19a;font-size:clamp(29px,7vw,39px);margin:5px 0;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.hero small{color:#e0efe5}.metricpair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.metric{padding:12px 10px;background:var(--pale);border-radius:10px;min-width:0}.metric p{margin:0;color:#52645a;font-size:12px}.metric b{display:block;color:#1d5038;font-size:17px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0eb}.line span{color:#51635a}.line b{white-space:nowrap;font-variant-numeric:tabular-nums}.highlight b{color:var(--green)}.notice{background:#fff8e6;border:1px solid #f0e0b4;color:#6d5217;border-radius:9px;padding:10px 12px;font-size:13px;margin:10px 0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 6px;border-bottom:1px solid #e5eae3;white-space:nowrap}th{background:#e4eee6;color:#214e37;font-weight:700}td:first-child,th:first-child{text-align:left}tr.selected{background:#fff4d8;font-weight:750}details{margin-top:15px}summary{color:#24523e;font-weight:750;cursor:pointer}a{color:#175d42}.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}.links a{display:block;padding:11px 5px;text-align:center;background:#f4f8f5;border:1px solid #d9e4db;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}footer{color:var(--muted);font-size:12px;text-align:center;padding:5px}footer a{display:inline-block;margin:6px 0}@media(max-width:360px){main{padding:0 10px 28px}header{margin-left:-10px;margin-right:-10px}section{padding:14px}.pair{gap:7px}td,th{font-size:12px;padding:8px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="brand">이득연구소 · 무료 생활 금융 계산기</p><h1>전기요금 계산기</h1><p>가전제품을 사용하면 전기요금이 얼마나 늘어날까요?</p></header>
+<section>
+<div class="tabs" role="tablist" aria-label="계산 종류"><button class="tab" id="applianceTab" role="tab" type="button" aria-selected="true" aria-controls="applianceFields">가전 추가 요금</button><button class="tab" id="homeTab" role="tab" type="button" aria-selected="false" aria-controls="homeInfo">우리집 월 요금</button></div>
+<form id="form" novalidate>
+<div id="applianceFields" role="tabpanel" aria-labelledby="applianceTab">
+<h2>가전제품 사용 조건</h2>
+<label for="watts">소비전력</label><div class="field"><input id="watts" type="number" min="0" max="100000" step="any" inputmode="decimal" value="2000" required><span class="unit">W</span></div>
+<div class="chips"><button type="button" class="chip" data-watts="100">100W</button><button type="button" class="chip" data-watts="500">500W</button><button type="button" class="chip" data-watts="1000">1000W</button><button type="button" class="chip" data-watts="2000">2000W</button></div>
+<p class="note">제품 라벨의 정격 소비전력을 확인하세요. 1kW = 1,000W.</p>
+<label>하루 사용 시간</label>
+<div class="pair"><div><div class="field"><input id="hours" aria-label="사용 시간 중 시" type="number" min="0" max="24" step="1" inputmode="numeric" value="0"><span class="unit">시간</span></div></div><div><div class="field"><input id="minutes" aria-label="사용 시간 중 분" type="number" min="0" max="59" step="1" inputmode="numeric" value="30"><span class="unit">분</span></div></div></div>
+<div class="chips"><button type="button" class="chip" data-time="10">10분</button><button type="button" class="chip" data-time="30">30분</button><button type="button" class="chip" data-time="60">1시간</button><button type="button" class="chip" data-time="120">2시간</button></div>
+<label for="days">한 달 사용 일수</label><div class="field"><input id="days" type="number" inputmode="numeric" min="0" max="31" step="1" value="30"><span class="unit">일</span></div>
+<details><summary>소비전력 가동률 설정 (선택)</summary><label for="duty">평균 가동률</label><div class="field"><input id="duty" type="number" inputmode="decimal" min="0" max="100" step="any" value="100"><span class="unit">%</span></div><p class="note">기본 100%는 입력 전력으로 계속 작동한다고 가정합니다. 온도조절·절전 기능 때문에 출력이 줄어드는 경우 실제 측정값을 참고해 조정하세요.</p></details>
+</div>
+<div id="homeInfo" role="tabpanel" aria-labelledby="homeTab" hidden><h2>우리집 월 청구요금</h2><p class="note">고지서에 적힌 월 전체 사용량(kWh)을 입력하세요.</p></div>
+<h3 id="houseHeading">우리집 기존 전력 사용량</h3>
+<label for="base" id="baseLabel">가전 추가 전 월 사용량</label><div class="field"><input id="base" type="number" inputmode="decimal" min="0" max="100000" step="any" value="300" required><span class="unit">kWh</span></div>
+<div class="chips"><button type="button" class="chip" data-base="150">150</button><button type="button" class="chip" data-base="200">200</button><button type="button" class="chip" data-base="300">300</button><button type="button" class="chip" data-base="400">400</button></div>
+<p class="note" id="baseHint">고지서의 월 전력 사용량을 확인하세요. 최초 표시값 300kWh는 예시입니다. 추가하려는 제품의 사용량을 제외한 값입니다.</p>
+<div class="pair">
+<div><label for="voltage">주택용 계약</label><select id="voltage"><option value="low">저압</option><option value="high">고압</option></select></div>
+<div><label for="season">사용 계절</label><select id="season"><option value="winter">겨울 (12~2월)</option><option value="summer">여름 (7~8월)</option><option value="normal">기타 (3~6, 9~11월)</option></select></div></div>
+<p class="note">아파트는 고압·저압 적용 방식이 다를 수 있으니 관리비 고지서 또는 관리사무소에서 확인하세요.</p>
+<button class="submit" type="submit" id="submit">예상 전기요금 계산하기</button>
+<p id="error" role="alert" hidden></p>
+</form>
+</section>
+<section id="result" aria-live="polite">
+<h2>계산 결과</h2>
+<div class="hero"><p id="heroLabel">가전 추가로 늘어나는 월 전기요금</p><strong id="heroAmount">—</strong><small id="heroSub">누진제 및 세금 포함 추정</small></div>
+<div class="metricpair" id="appMetrics"><div class="metric"><p>가전 월 사용량</p><b id="addKwh">—</b></div><div class="metric"><p>하루 평균 추가 요금</p><b id="dayCost">—</b></div></div>
+<div id="appCompare"><div class="line"><span>가전 추가 전 예상 월 요금</span><b id="oldBill">—</b></div><div class="line highlight"><span>가전 추가 후 예상 월 요금</span><b id="newBill">—</b></div><div class="line"><span>추가 후 가정 전체 사용량</span><b id="totalKwh">—</b></div></div>
+<div class="line"><span id="tierLabel">누진 구간</span><b id="tier">—</b></div>
+<div id="tierWarning" class="notice" hidden></div>
+<details open><summary id="breakdownHeading">추가 후 월 요금 상세</summary><div class="line"><span>기본요금</span><b id="basic">—</b></div><div class="line"><span>전력량요금</span><b id="energy">—</b></div><div class="line"><span>기후환경요금</span><b id="climate">—</b></div><div class="line"><span>연료비조정요금</span><b id="fuel">—</b></div><div class="line"><span>부가가치세</span><b id="vat">—</b></div><div class="line"><span>전력산업기반기금</span><b id="fund">—</b></div><div class="line highlight"><span>예상 월 청구액</span><b id="bill">—</b></div></details>
+</section>
+<section id="compare">
+<h2>하루 사용 시간별 추가 요금</h2><p id="compareInfo" class="note"></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">하루 사용</th><th scope="col">월 사용량</th><th scope="col">월 추가 요금</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p class="note">동일한 소비전력, 사용 일수, 가동률과 기존 가정 사용량을 적용한 비교입니다.</p>
+</section>
+<section>
+<h2>전기요금 계산 기준</h2><p class="note">2026년 12월 29일 확인 기준. 주택용 전력 저압·고압에 계절별 누진제, 기본요금, 기후환경요금(kWh당 9원), 연료비조정요금(kWh당 +5원), 부가가치세 10%, 전력산업기반기금 2.7%를 적용합니다.</p>
+<details><summary>누진제 단가표 보기</summary><p class="note">단위: 전력량요금 원/kWh, 기본요금 원/호</p><div class="table-wrap"><table><thead><tr><th>구간</th><th>저압</th><th>고압</th><th>저압 기본</th><th>고압 기본</th></tr></thead><tbody><tr><td>1단계</td><td>120.0</td><td>105.0</td><td>910</td><td>730</td></tr><tr><td>2단계</td><td>214.6</td><td>174.0</td><td>1,600</td><td>1,260</td></tr><tr><td>3단계</td><td>307.3</td><td>242.3</td><td>7,300</td><td>6,060</td></tr><tr><td>슈퍼유저</td><td>736.2</td><td>601.3</td><td colspan="2">3단계 기본</td></tr></tbody></table></div><p class="note">기타 계절: 200kWh·400kWh 경계. 여름(7~8월): 300kWh·450kWh 경계. 여름과 겨울에는 1,000kWh 초과분에 슈퍼유저 단가를 적용합니다.</p></details>
+<p class="note"><strong>유의사항:</strong> 한 달의 모든 사용량에 선택한 계절이 적용된다고 가정한 참고용 예상액입니다. 실제 검침기간의 계절 일할 계산, 복지·대가족·자동이체 등 할인, 아파트 공동관리비·단일계약 배분, TV수신료 및 특수 계약은 반영하지 않습니다. 기기 실제 평균 소비전력 및 계량기 절사 방식에 따라 차이가 발생하며 요금 단가는 변경될 수 있습니다.</p>
+<p class="note">공식 참고: <a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00206.jsp" target="_blank" rel="noopener">한국전력 주택용 누진제</a> · <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1008/2-1-1-16/parsed/content.view.html?v=20261208" target="_blank" rel="noopener">생활법령정보 요금표</a> · <a href="https://cyber.kepco.co.kr/ckepco/front/jsp/CY/D/C/CYDCHP00408.jsp" target="_blank" rel="noopener">기후환경요금</a> · <a href="https://online.kepco.co.kr/" target="_blank" rel="noopener">한전ON</a></p>
+</section>
+<section><h2>이득연구소 다른 계산기</h2><div class="links"><a href="./index.html">배당금 계산기</a><a href="./salary.html">월급 실수령액</a><a href="./inheritance.html">상속세 계산기</a><a href="./loan.html">대출이자 계산기</a><a href="./retirement-tax.html">퇴직소득세 계산기</a></div></section>
+<footer>회원가입 없이 무료 이용 · 입력값은 서버로 전송하지 않습니다.<br><a href="https://m.blog.naver.com/juhyun2th">이득연구소 블로그</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const kwh=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2})+' kWh';
+const rates={low:{basic:[910,1600,7300],energy:[120,214.6,307.3],super:736.2},high:{basic:[730,1260,6060],energy:[105,174,242.3],super:601.3}};
+const floor=n=>Math.floor(n+1e-7);
+function tariff(usage,voltage,season){
+ const r=rates[voltage],summer=season==='summer',superSeason=summer||season==='winter';
+ const a=summer?300:200,b=summer?450:400,c=superSeason?1000:Infinity;
+ const tier=usage<=a?1:usage<=b?2:3;
+ const basic=r.basic[tier-1];
+ const tier3=Math.max(0,Math.min(usage,c)-b),sup=Math.max(0,usage-c);
+ const energy=floor(Math.min(usage,a)*r.energy[0]+Math.max(0,Math.min(usage,b)-a)*r.energy[1]+tier3*r.energy[2]+sup*r.super);
+ const climate=floor(usage*9),fuel=floor(usage*5),subtotal=basic+energy+climate+fuel;
+ const vat=Math.round(subtotal*.1),fund=floor(subtotal*.027/10)*10,bill=floor((subtotal+vat+fund)/10)*10;
+ return {basic,energy,climate,fuel,vat,fund,bill,tier,superUser:sup>0};
+}
+function usageOf(w,time,days,duty){return w/1000*time*days*duty/100;}
+let mode='appliance';
+const stateInputs=['watts','hours','minutes','days','duty','base','voltage','season'];
+function readNumber(id){const el=$(id);return el.value.trim()===''?NaN:Number(el.value);}
+function valid(n,min,max,integer=false){return Number.isFinite(n)&&n>=min&&n<=max&&(!integer||Number.isInteger(n));}
+function formatTime(minutes){const h=Math.floor(minutes/60),m=minutes%60;return(h?h+'시간':'')+(m?(h?' ':'')+m+'분':'')||'0분';}
+function tierName(x){return x.superUser?'3단계 + 슈퍼유저':x.tier+'단계';}
+function setMode(m){mode=m;const isApp=m==='appliance';$('applianceTab').setAttribute('aria-selected',String(isApp));$('homeTab').setAttribute('aria-selected',String(!isApp));$('applianceFields').hidden=!isApp;$('homeInfo').hidden=isApp;$('houseHeading').textContent=isApp?'우리집 기존 전력 사용량':'가정 전체 전력 사용량';$('baseLabel').textContent=isApp?'가전 추가 전 월 사용량':'월 전체 사용량';$('baseHint').textContent=isApp?'고지서의 월 전력 사용량을 확인하세요. 최초 표시값 300kWh는 예시입니다. 추가하려는 제품의 사용량을 제외한 값입니다.':'고지서에 표시된 사용량을 입력하세요. 최초 표시값 300kWh는 예시입니다.';render();}
+function render(){
+ const isApp=mode==='appliance',base=readNumber('base'),voltage=$('voltage').value,season=$('season').value;
+ const w=readNumber('watts'),h=readNumber('hours'),m=readNumber('minutes'),d=readNumber('days'),duty=readNumber('duty');
+ let error='';
+ if(!valid(base,0,100000))error='월 사용량을 0~100,000kWh 사이로 입력하세요.';
+ else if(isApp&&!valid(w,0,100000))error='소비전력을 0~100,000W 사이로 입력하세요.';
+ else if(isApp&&(!valid(h,0,24,true)||!valid(m,0,59,true)||h+m/60>24))error='하루 사용 시간을 0~24시간 사이로 입력하세요.';
+ else if(isApp&&!valid(d,0,31,true))error='한 달 사용 일수를 0~31 사이 정수로 입력하세요.';
+ else if(isApp&&!valid(duty,0,100))error='가동률을 0~100% 사이로 입력하세요.';
+ $('error').textContent=error;$('error').hidden=!error;$('result').hidden=!!error;$('compare').hidden=!!error||!isApp;if(error)return false;
+ const added=isApp?usageOf(w,h+m/60,d,duty):0,total=base+added;
+ const before=tariff(base,voltage,season),after=tariff(total,voltage,season),diff=after.bill-before.bill;
+ $('heroLabel').textContent=isApp?'가전 추가로 늘어나는 월 전기요금':'우리집 예상 월 전기요금';
+ $('heroAmount').textContent=(isApp&&diff>0?'+':'')+won(isApp?diff:after.bill);
+ $('heroSub').textContent='누진제 및 세금 포함 추정 · '+(voltage==='low'?'저압':'고압')+' · '+(season==='summer'?'여름':season==='winter'?'겨울':'기타 계절');
+ $('appMetrics').hidden=!isApp;$('appCompare').hidden=!isApp;
+ $('tierLabel').textContent=isApp?'누진 구간 (추가 전 → 후)':'누진 구간';
+ $('tier').textContent=isApp?tierName(before)+' → '+tierName(after):tierName(after);
+ $('breakdownHeading').textContent=isApp?'추가 후 월 요금 상세':'월 요금 상세';
+ $('tierWarning').hidden=!isApp||before.tier===after.tier&&before.superUser===after.superUser;
+ $('tierWarning').textContent='사용량이 증가해 더 높은 누진 구간에 진입합니다. 기본요금과 추가 사용분 단가에 영향을 줄 수 있습니다.';
+ for(const key of ['basic','energy','climate','fuel','vat','fund','bill'])$(key).textContent=won(after[key]);
+ if(isApp){
+ $('addKwh').textContent=kwh(added);$('dayCost').textContent=won(d>0?diff/d:0);$('oldBill').textContent=won(before.bill);$('newBill').textContent=won(after.bill);$('totalKwh').textContent=kwh(total);
+ $('compareInfo').textContent=w.toLocaleString('ko-KR')+'W · 월 '+d+'일 · 기존 '+kwh(base)+' · 가동률 '+duty+'%';
+ const current=h*60+m,times=[...new Set([10,30,60,120,240,current])].sort((x,y)=>x-y);
+ $('comparison').replaceChildren(...times.map(t=>{const u=usageOf(w,t/60,d,duty),cost=tariff(base+u,voltage,season).bill-before.bill,tr=document.createElement('tr');if(t===current)tr.className='selected';for(const value of [formatTime(t)+(t===current?' (선택)':''),kwh(u),won(cost)]){const td=document.createElement('td');td.textContent=value;tr.append(td)}return tr}));
+ }
+ return true;
+}
+$('applianceTab').addEventListener('click',()=>setMode('appliance'));$('homeTab').addEventListener('click',()=>setMode('home'));
+$('form').addEventListener('submit',e=>{e.preventDefault();if(render())$('result').scrollIntoView({behavior:'smooth',block:'start'});});
+for(const id of stateInputs)$(id).addEventListener('input',render);
+for(const button of document.querySelectorAll('[data-watts]'))button.addEventListener('click',()=>{$('watts').value=button.dataset.watts;render();});
+for(const button of document.querySelectorAll('[data-base]'))button.addEventListener('click',()=>{$('base').value=button.dataset.base;render();});
+for(const button of document.querySelectorAll('[data-time]'))button.addEventListener('click',()=>{const t=Number(button.dataset.time);$('hours').value=String(Math.floor(t/60));$('minutes').value=String(t%60);render();});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+ <!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이득연구소 배당금 계산기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f3f6f4;font-family:Arial,sans-serif;color:#20382d}
+main{max-width:520px;margin:20px auto;background:white;padding:24px;border-radius:20px;box-shadow:0 5px 25px #0001}
+h1{font-size:26px;color:#14563d}
+.brand{color:#14563d;font-weight:bold}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+input{width:100%;padding:14px;border:1px solid #ccc;border-radius:9px;font-size:18px}
+button{width:100%;padding:16px;margin-top:20px;border:0;border-radius:10px;background:#14563d;color:white;font-size:18px;font-weight:bold;cursor:pointer}
+.result{background:#edf5ef;padding:18px;border-radius:12px;margin-top:20px}
+.amount{font-size:25px;font-weight:bold;color:#14563d}
+small{color:#666;line-height:1.7}
+a{color:#14563d}
+</style>
+</head>
+<body>
+<main>
+<div class="brand">이득연구소 | 무료 금융 계산기</div>
+<h1>주식 배당금 계산기</h1>
+<p>내가 받을 예상 배당금을 계산해 보세요.</p>
+
+<label for="shares">보유 주식 수 (주)</label>
+<input id="shares" type="number" value="100" min="0" step="1">
+
+<label for="dividend">1회 주당 배당금 (원)</label>
+<input id="dividend" type="number" placeholder="주당 배당금 입력" min="0">
+
+<label for="count">연간 배당 지급 횟수</label>
+<input id="count" type="number" value="4" min="1" step="1">
+
+<label for="tax">배당소득세율 (%)</label>
+<input id="tax" type="number" value="15.4" min="0" max="100" step="0.1">
+
+<button onclick="calculate()">배당금 계산하기</button>
+
+<div class="result" aria-live="polite">
+<p>1회 세전 배당금</p>
+<div class="amount" id="gross">0원</div>
+<p>1회 예상 세후 배당금</p>
+<div class="amount" id="net">0원</div>
+<p>연간 예상 세전 배당금</p>
+<div class="amount" id="yearGross">0원</div>
+<p>연간 예상 세후 배당금</p>
+<div class="amount" id="yearNet">0원</div>
+</div>
+
+<p><small>
+※ 일반적인 국내 주식 배당 원천징수세율 15.4%를 기본 적용합니다.<br>
+※ 실제 세금은 계좌 유형 및 개인별 과세 조건에 따라 달라질 수 있습니다.<br>
+※ 연간 배당금은 매회 동일한 배당금을 지급한다고 가정한 예상 금액입니다.
+</small></p>
+
+<hr>
+<p>더 많은 생활·금융 정보는</p>
+<a href="https://m.blog.naver.com/juhyun2th">
+이득연구소 네이버 블로그 바로가기
+</a>
+</main>
+
+<script>
+function calculate(){
+const ids=['shares','dividend','count','tax'];
+const inputs=ids.map(id=>document.getElementById(id));
+if(inputs.some(i=>i.value==='' || !i.checkValidity())){
+alert('입력값을 정확하게 확인해 주세요.');
+return;
+}
+const [s,d,c,t]=inputs.map(i=>Number(i.value));
+const gross=s*d;
+const net=gross*(1-t/100);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+document.getElementById('gross').textContent=won(gross);
+document.getElementById('net').textContent=won(net);
+document.getElementById('yearGross').textContent=won(gross*c);
+document.getElementById('yearNet').textContent=won(net*c);
+}
+</script>
+</body>
+</html>

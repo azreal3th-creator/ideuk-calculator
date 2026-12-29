@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2027년 1~6월 직장인 급여 기준 국민연금, 건강보험, 장기요양보험, 고용보험 및 예상 소득세를 반영한 월급 실수령액 계산기입니다.">
+<title>2027년 월급 실수령액 계산기 | 이득연구소</title>
+<style>
+:root{color-scheme:light;--ink:#15382d;--green:#14563d;--muted:#576960;--line:#dce6df;--cream:#f4f7f2}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f1;color:var(--ink);font-family:system-ui,'Malgun Gothic',sans-serif;line-height:1.6}
+main{max-width:610px;margin:0 auto;padding:18px 14px 40px}
+header{background:#133e30;color:#fff;padding:24px 20px;border-radius:18px 18px 0 0}
+.brand{font-size:14px;font-weight:700;color:#e9d69a}h1{font-size:clamp(22px,5vw,30px);letter-spacing:-.06em;margin:8px 0 5px;line-height:1.25}header p{margin:0;font-size:14px;color:#e3eee8}
+.panel{background:#fff;padding:20px;border-radius:0 0 18px 18px;box-shadow:0 8px 24px #16382d0a}
+label{display:block;font-weight:700;margin:16px 0 5px}input,select{width:100%;height:48px;border:1px solid #bdccc2;background:white;border-radius:10px;padding:9px 12px;font:inherit;font-size:17px;color:var(--ink)}
+input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d6b958;outline-offset:3px}
+.field{position:relative}.field input{padding-right:60px}.unit{position:absolute;right:13px;top:12px;color:var(--muted);pointer-events:none;font-size:14px}
+.hint,small{display:block;font-size:12px;color:var(--muted);margin-top:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{cursor:pointer;font:inherit;font-weight:750}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.presets button{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#f6f8f5;color:var(--ink);font-size:13px}
+.primary{border:0;border-radius:11px;background:var(--green);color:white;font-size:17px;width:100%;padding:14px;margin-top:22px}
+details{margin-top:16px;font-size:14px}summary{cursor:pointer;font-weight:650}.error{color:#a12c25;font-size:14px;margin-top:8px}
+.result{margin-top:24px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.hero{padding:20px;background:#e5f1e9}.hero span{display:block;font-size:14px;font-weight:700}.hero strong{font-size:clamp(30px,8vw,42px);letter-spacing:-.05em;color:var(--green);line-height:1.25}
+.bar{height:10px;display:flex;overflow:hidden;border-radius:5px;background:#c7d4ca;margin:14px 0 4px}.bar div{background:#2a8a60;width:0%}
+.legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px 14px;border-bottom:1px solid #edf0ed;text-align:left}td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}th{font-weight:600;color:var(--muted);background:#fafbf9}tr.total td{font-weight:800;background:#f3f7f3}tr:last-child td{border-bottom:0}.rate{font-size:11px;color:var(--muted);display:block}a{color:var(--green);text-underline-offset:3px;overflow-wrap:anywhere}
+.notes{font-size:12px;color:var(--muted);padding:15px 2px}.notes ul{padding-left:18px;margin:8px 0}.links{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;font-size:14px}.links a{font-weight:650}
+@media(max-width:360px){.panel{padding:15px}.two{grid-template-columns:1fr}.hero{padding:15px}td,th{padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">이득연구소 · 무료 생활 금융 계산기</div>
+<h1>2027년 월급 실수령액 계산기</h1>
+<p>세전 월급에서 보험료와 예상 세금을 빼면 얼마가 남을까요?</p>
+</header>
+<section class="panel">
+<form id="calculator">
+<label for="gross">세전 월급</label>
+<div class="field"><input id="gross" type="number" min="100" max="1000" step="0.01" value="300" required inputmode="decimal"><span class="unit">만원</span></div>
+<div class="presets" aria-label="월급 빠른 선택">
+<button type="button" data-pay="250">250만원</button><button type="button" data-pay="300">300만원</button><button type="button" data-pay="400">400만원</button><button type="button" data-pay="500">500만원</button>
+</div>
+<small>월 100~1,000만원, 비과세 급여 포함</small>
+<label for="exempt">월 비과세 급여</label>
+<div class="field"><input id="exempt" type="number" min="0" max="1000" step="0.01" value="20" required inputmode="decimal"><span class="unit">만원</span></div>
+<small>비과세 식대 등 실제 급여에 포함된 비과세 금액. 없다면 0을 입력하세요.</small>
+<div class="two">
+<div><label for="family">공제대상 가족 수</label><input id="family" type="number" min="1" max="11" step="1" value="1" required inputmode="numeric"><small>본인 포함, 기본공제 요건 충족 가족</small></div>
+<div><label for="children">공제대상 자녀 수</label><input id="children" type="number" min="0" max="10" step="1" value="0" required inputmode="numeric"><small>가족 수에 포함된 8~20세 자녀</small></div>
+</div>
+<details>
+<summary>실제 월 소득세를 알고 있다면 직접 입력</summary>
+<label for="manual">월 근로소득세 (지방소득세 제외)</label>
+<div class="field"><input id="manual" type="number" min="0" max="10000000" step="1" placeholder="선택 입력" inputmode="numeric"><span class="unit">원</span></div>
+<small>비워두면 현행 간이세액표 산식에 기반한 추정값을 사용합니다.</small>
+</details>
+<button type="submit" class="primary">월급 실수령액 계산하기</button>
+<div id="error" class="error" role="alert"></div>
+</form>
+
+<section class="result" aria-live="polite" aria-atomic="true">
+<div class="hero">
+<span>월 예상 실수령액</span>
+<strong id="net">—</strong>
+<div class="bar" aria-hidden="true"><div id="barNet"></div></div>
+<div class="legend"><span id="netPct">실수령</span><span id="deductPct">공제</span></div>
+</div>
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">월 금액</th></tr></thead>
+<tbody>
+<tr><td>세전 월급</td><td id="grossOut">—</td></tr>
+<tr><td>국민연금<span class="rate">근로자 5.0%</span></td><td id="pension">—</td></tr>
+<tr><td>건강보험<span class="rate">근로자 3.595%</span></td><td id="health">—</td></tr>
+<tr><td>장기요양보험<span class="rate">건강보험료 × 0.9994 / 7.19</span></td><td id="care">—</td></tr>
+<tr><td>고용보험<span class="rate">근로자 0.9%</span></td><td id="employment">—</td></tr>
+<tr><td id="taxLabel">근로소득세 (추정)</td><td id="income">—</td></tr>
+<tr><td>지방소득세 (추정)</td><td id="local">—</td></tr>
+<tr class="total"><td>총 공제액</td><td id="total">—</td></tr>
+<tr><td>연간 예상 실수령액<span class="rate">동일 월급·공제액 × 12</span></td><td id="annual">—</td></tr>
+</tbody>
+</table>
+</section>
+<div class="notes">
+<strong>계산 기준과 주의사항</strong>
+<ul>
+<li>2027년 1~6월 일반 직장가입자 기준. 국민연금 기준소득월액 하한 41만원, 상한 659만원을 적용합니다. 7월 이후에는 상·하한이 바뀔 수 있습니다.</li>
+<li>건강보험과 고용보험은 비과세 급여 제외 금액을 보수로 가정합니다. 실제 신고된 보수월액, 연령·가입 자격, 정산과 감면에 따라 달라질 수 있습니다.</li>
+<li>소득세 자동 계산은 2026년 2월 개정 간이세액표의 공개 산식과 현행 소득세 계산 구조를 참고한 추정치입니다. 2027년 공식 간이세액표 값과 일치한다고 보장하지 않으며, 간이세액표 구간별 반올림·세액 조정(80%, 120%) 등은 반영하지 않습니다. 정확한 월 원천징수액은 홈택스에서 확인해 직접 입력하세요.</li>
+<li>상여금, 퇴직금, 연말정산 환급과 별도 공제는 반영하지 않습니다. 입력값은 기기 내에서만 계산하며 서버로 보내지 않습니다.</li>
+</ul>
+기준 확인일: 2026년 12월 29일
+<div class="links">
+<a href="https://www.hometax.go.kr/">국세청 홈택스 · 근로소득 간이세액표</a>
+<a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do">국민연금공단 · 보험료율</a>
+<a href="https://edi.nhis.or.kr/portal/images/popup/20261208_pop01longdesc.html">국민건강보험공단 · 2027년 보험료율 안내</a>
+<a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031431095">국가법령정보센터 · 고용보험료율</a>
+<a href="https://law.go.kr/flDownload.do?bylClsCd=110201&amp;flSeq=163623339&amp;gubun=">국가법령정보센터 · 2026년 간이세액표</a>
+</div>
+</div>
+<div class="links">
+<a href="./">주식 배당금 계산기</a>
+<a href="https://m.blog.naver.com/juhyun2th">이득연구소 네이버 블로그</a>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const floor10=n=>Math.floor((n+1e-7)/10)*10;
+const won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
+function incomeDeduction(y){
+  if(y<=5000000)return y*.7;
+  if(y<=15000000)return 3500000+(y-5000000)*.4;
+  if(y<=45000000)return 7500000+(y-15000000)*.15;
+  if(y<=100000000)return 12000000+(y-45000000)*.05;
+  return Math.min(20000000,14750000+(y-100000000)*.02);
+}
+function specialDeduction(y,f){
+  const base=f===1?3100000:f===2?3600000:5000000;
+  let deduction;
+  if(y<=30000000) deduction=base+y*(f>=3?.07:.04);
+  else if(y<=45000000) deduction=base+y*(f>=3?.07:.04)-(y-30000000)*.05;
+  else if(y<=70000000) deduction=base+y*(f===1?.015:f===2?.02:.05);
+  else deduction=base+y*(f===1?.005:f===2?.01:.03);
+  if(f>=3)deduction+=Math.max(0,y-40000000)*.04;
+  return deduction;
+}
+function taxAnnual(b){
+  const brackets=[[14000000,.06],[50000000,.15],[88000000,.24],[150000000,.35],[300000000,.38],[500000000,.40],[1000000000,.42],[Infinity,.45]];
+  let prev=0,sum=0;
+  for(const [limit,rate] of brackets){
+    sum+=Math.max(0,Math.min(b,limit)-prev)*rate;
+    if(b<=limit)break;
+    prev=limit;
+  }
+  return sum;
+}
+function creditLimit(y){
+  if(y<=33000000)return 740000;
+  if(y<=70000000)return Math.max(660000,740000-(y-33000000)*.008);
+  if(y<=120000000)return Math.max(500000,660000-(y-70000000)*.5);
+  return Math.max(200000,500000-(y-120000000)*.5);
+}
+function calculateSalary(gross,exempt,family,children,manual=null){
+  const pay=gross-exempt;
+  const pensionBase=Math.max(410000,Math.min(6590000,Math.floor(pay/1000)*1000));
+  const pension=floor10(pensionBase*.05);
+  const health=floor10(pay*.03595);
+  const care=floor10(health*.009994/.0719);
+  const employment=floor10(pay*.009);
+  const y=pay*12;
+  const base=Math.max(0,y-incomeDeduction(y)-family*1500000-pension*12-specialDeduction(y,family));
+  const assessed=taxAnnual(base);
+  const credit=Math.min(creditLimit(y),assessed<=1300000?assessed*.55:715000+(assessed-1300000)*.30);
+  const childCredit=children===0?0:children===1?20830:45830+Math.max(0,children-2)*33330;
+  const income=manual===null?floor10(Math.max(0,(assessed-credit)/12-childCredit)):manual;
+  const local=floor10(income*.1);
+  const total=pension+health+care+employment+income+local;
+  const net=gross-total;
+  return {gross,pension,health,care,employment,income,local,total,net,annual:net*12};
+}
+function update(){
+  const error=$("error");error.textContent="";
+  const gross=Math.round(Number($("gross").value)*10000);
+  const exempt=Math.round(Number($("exempt").value)*10000);
+  const family=Number($("family").value),children=Number($("children").value);
+  const manual=$("manual").value.trim()===""?null:Number($("manual").value);
+  if(exempt>gross||gross-exempt<410000){error.textContent="비과세 급여를 제외한 월 급여가 41만원 이상이어야 합니다.";return}
+  if(children>family-1){error.textContent="자녀 수는 본인을 제외한 공제대상 가족 수 이하여야 합니다.";return}
+  const r=calculateSalary(gross,exempt,family,children,manual);
+  if(r.net<0){error.textContent="입력한 세금이 너무 큽니다. 금액을 확인해 주세요.";return}
+  for(const key of ["net","pension","health","care","employment","income","local","total","annual"]) $(key).textContent=won(r[key]);
+  $("grossOut").textContent=won(gross);
+  $("taxLabel").textContent=manual===null?"근로소득세 (추정)":"근로소득세 (직접 입력)";
+  const pct=r.net/gross*100;
+  $("barNet").style.width=pct+"%";
+  $("netPct").textContent="실수령 "+pct.toFixed(1)+"%";
+  $("deductPct").textContent="공제 "+(100-pct).toFixed(1)+"%";
+}
+$("calculator").addEventListener("submit",e=>{e.preventDefault();if(e.target.checkValidity())update()});
+document.querySelectorAll("[data-pay]").forEach(b=>b.addEventListener("click",()=>{$("gross").value=b.dataset.pay;if($("calculator").reportValidity())update()}));
+update();
+</script>
+</body>
+</html>
